@@ -32,7 +32,9 @@ export const experience: Experience[] = [
       "At Morgridge, I work with clinical researchers on two connected questions: can skin-cell imaging reveal early signals of cancer, and how can people make better sense of their own health information? My work spans the data, models, and applications behind both.",
       "For the imaging research, I fine-tune vision-language models on 100K+ QPI samples across 8+ tissue and cell categories. A three-image comparative framework improved AUROC from 0.85 to 0.91, sensitivity from 82% to 89%, and specificity from 84% to 90%. Tissue-stratified sampling and cell-free controls help distinguish biological differences from acquisition artifacts; the controls reduced artifact-driven false positives by 20%.",
       "I build preprocessing and training workflows with Python, PyTorch, Vertex AI, Cloud Storage, Ray, and Kubernetes, and use R for statistical evaluation. Model distillation reduced size by 44.5% and inference latency by 37% while preserving accuracy.",
-      "I’m also developing a Personal Health Avatar: a local-first mobile app for bringing medical documents, audio, and patient context into a patient-controlled longitudinal record. The work includes React Native and Expo, encrypted SQLCipher storage, Python/Pydantic extraction contracts, FHIR R4 representations, and privacy-preserving retrieval. On-device inference and secure recovery and synchronization are being evaluated as part of the design."
+      "The Personal Health Avatar began with a conversation with my professor about patients owning their medical history. I’m developing a local-first app that brings records from different hospitals and countries onto the patient’s phone, including information that may never appear in a shared health portal.",
+      "The work includes organizing uploaded reports and imaging files, extracting structured information, and building timestamped longitudinal records so measurements can be followed across visits. The technical foundation includes React Native, Expo, encrypted SQLCipher storage, Python/Pydantic extraction contracts, and FHIR R4 representations.",
+      "I’m developing patient-selected sharing through QR codes or links, alongside a separate PubMed-backed educational layer. The app does not provide diagnoses or medical recommendations. Extraction, retrieval, secure sharing, and recovery workflows are being developed and evaluated as part of the design."
     ],
     "skills": [
       "Python",
@@ -141,11 +143,11 @@ export const currentFocus = [
   {
     "id": "health-avatar",
     "tag": "Personal Health Avatar · In development",
-    "title": "Your health story shouldn’t live in a dozen places.",
+    "title": "Your health history should travel with you.",
     "paragraphs": [
-      "A lab result in one portal. A scan somewhere else. Instructions from an appointment that made sense in the room, until a question comes up later. It’s a lot of context for one person to keep piecing together.",
-      "I’m building a Personal Health Avatar to bring those pieces into one patient-controlled record: documents, audio, and a timeline that keeps the context connected. The goal is to help people revisit information, see what it refers to, and prepare better questions for their care team.",
-      "Privacy is part of the starting point: encrypted local storage and a separation between personal records and public medical evidence. I’m developing the app and evaluating its extraction and retrieval workflows."
+      "It started with a conversation with my professor: a patient’s health records are their asset. But a prescription from India, a scan from another hospital, and a visit outside the usual health system may never appear in the same portal. When a new clinician asks for the full history, the patient is left trying to remember and piece it together.",
+      "I’m building the Personal Health Avatar around a different starting point: the patient keeps that history on their own phone. The app is being developed to organize uploaded reports, scans, and other medical files, extract structured information, and connect it in a timestamped record. That makes it possible to follow measurements such as hemoglobin across visits, rather than seeing each result in isolation.",
+      "Patients should also decide what travels beyond their phone. I’m developing selective sharing by QR code or link, so someone can share the records they choose with a clinician. A separate educational layer brings in relevant PubMed research, with a clear boundary: the app does not provide diagnoses or medical recommendations."
     ],
     "link": "/experience#morgridge",
     "linkLabel": "More about the work"
