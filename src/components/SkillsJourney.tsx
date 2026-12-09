@@ -4,28 +4,28 @@ import { useId, useState } from "react";
 import { projects, skills } from "@/lib/data";
 import type { SkillGroup } from "@/lib/types";
 
-const evaluation = ["LLM Evaluation", "Mechanistic Interpretability", "Langfuse", "LangSmith"];
+const evaluation = ["LLM Evaluation", "Mechanistic Interpretability", "Langfuse", "LangSmith", "Human Feedback", "Evidently", "Drift Monitoring", "Experiment Tracking"];
 const stages = [
   {
     title: "Data & problem framing",
     note: "Quality, coverage, assumptions",
     description: "Start with the decision the system needs to support. Examine data quality, coverage, sampling, and leakage; build reproducible pipelines and choose evaluation criteria that reflect the intended use.",
     groups: ["Data & Analytics"],
-    projects: ["spending-forecast", "fraud-detection-mlops"],
+    projects: ["spending-forecast", "llm-sentinel"],
   },
   {
     title: "Modeling & adaptation",
     note: "Baselines, training, retention",
     description: "Establish a baseline before adding complexity. Choose features, architectures, and adaptation methods around the data and task, then measure generalization and what a model retains as it learns.",
     groups: ["Machine Learning & Statistics", "Deep Learning & Adaptation"],
-    projects: ["critic-guided-continual-learning", "tissue-motion-forecasting"],
+    projects: ["virtual-cell", "critic-guided-continual-learning"],
   },
   {
     title: "Agents & evaluation",
     note: "Retrieval, tools, failure modes",
     description: "Design retrieval and tool workflows with explicit checks for grounding and failure. Evaluate individual components and the full system, including cases that require escalation or expose weaknesses in a proposed defense.",
     groups: ["Agents & Retrieval", "Evaluation & Efficient Inference"],
-    projects: ["doit-kb-agent", "trust-under-pressure", "multi-cloud-agent"],
+    projects: ["clickonce", "agent-minimization", "procedural-intelligence"],
   },
   {
     title: "Inference & optimization",

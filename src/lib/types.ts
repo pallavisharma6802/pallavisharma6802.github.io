@@ -16,6 +16,7 @@ export interface Project {
 export interface Experience {
   role: string;
   org: string;
+  affiliation?: string;
   category: string;
   employmentType: string;
   location: string;

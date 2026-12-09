@@ -4,10 +4,9 @@ import StatsRow from "@/components/StatsRow";
 import WhatIDo from "@/components/WhatIDo";
 import AboutFacts from "@/components/AboutFacts";
 import CategoryIcon, { categoryGradients } from "@/components/CategoryIcon";
-import { experience, projects } from "@/lib/data";
+import { currentFocus, projects } from "@/lib/data";
 
 export default function Home() {
-  const latest = experience[0];
   const featured = projects.filter((p) => p.featured).slice(0, 3);
 
   return (
@@ -24,9 +23,18 @@ export default function Home() {
               Full experience &rarr;
             </Link>
           </div>
-          <div className="rounded-2xl border border-line bg-raised p-6 sm:p-7">
-            <h3 className="font-display text-lg text-ink">{latest.role}, {latest.org}</h3>
-            <p className="mt-2 text-sm text-ink-soft leading-relaxed">{latest.summary[0]}</p>
+          <p className="font-hand text-xl text-secondary mb-6">Two questions keeping me busy lately.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {currentFocus.map((focus, index) => (
+              <article key={focus.id} className="rounded-2xl border border-line p-6 sm:p-7 flex flex-col" style={{ background: index === 0 ? "var(--blush)" : "var(--bg-raised)" }}>
+                <p className="font-mono text-[10px] uppercase tracking-wide text-ink-soft">{focus.tag}</p>
+                <h3 className="font-display text-2xl text-ink leading-snug mt-3">{focus.title}</h3>
+                <div className="mt-4 space-y-3 flex-1">
+                  {focus.paragraphs.map((paragraph) => <p key={paragraph} className="text-sm text-ink-soft leading-relaxed">{paragraph}</p>)}
+                </div>
+                <Link href={focus.link} className="mt-6 text-xs font-mono uppercase tracking-wide text-ink underline underline-offset-4">{focus.linkLabel} &rarr;</Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>

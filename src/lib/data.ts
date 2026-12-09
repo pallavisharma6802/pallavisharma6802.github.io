@@ -20,57 +20,66 @@ export const bio = {
 
 export const experience: Experience[] = [
   {
-    "role": "Machine Learning Engineer",
-    "org": "University of Wisconsin–Madison · School of Medicine and Public Health",
+    "role": "Data Scientist",
+    "org": "Morgridge Institute for Research",
     "category": "Healthcare ML",
     "employmentType": "",
-    "location": "Michigan, United States",
+    "location": "Dearborn, Michigan",
     "workMode": "Remote",
     "dates": "Sep 2026 – Present",
     "duration": "",
     "summary": [
-      "I work with clinical researchers to investigate whether quantitative phase imaging of skin tissue can reveal early cancer biomarkers. I handle the technical side of the project, from preparing imaging data to training models and evaluating their results.",
-      "I fine-tune vision-language models in PyTorch on 100K+ QPI images, using Google Cloud Vertex AI and Cloud Storage for training and data management. I also redesigned our original single-image classification approach into a three-image comparative learning framework to help models distinguish meaningful biological differences from imaging variations.",
-      "The new approach improved AUROC from 0.85 to 0.91, sensitivity from 82% to 89%, and specificity from 84% to 90%. I work directly with clinicians on research requirements, experiments, and understanding where the models succeed or fall short."
+      "At Morgridge, I work with clinical researchers on two connected questions: can skin-cell imaging reveal early signals of cancer, and how can people make better sense of their own health information? My work spans the data, models, and applications behind both.",
+      "For the imaging research, I fine-tune vision-language models on 100K+ QPI samples across 8+ tissue and cell categories. A three-image comparative framework improved AUROC from 0.85 to 0.91, sensitivity from 82% to 89%, and specificity from 84% to 90%. Tissue-stratified sampling and cell-free controls help distinguish biological differences from acquisition artifacts; the controls reduced artifact-driven false positives by 20%.",
+      "I build preprocessing and training workflows with Python, PyTorch, Vertex AI, Cloud Storage, Ray, and Kubernetes, and use R for statistical evaluation. Model distillation reduced size by 44.5% and inference latency by 37% while preserving accuracy.",
+      "I’m also developing a Personal Health Avatar: a local-first mobile app for bringing medical documents, audio, and patient context into a patient-controlled longitudinal record. The work includes React Native and Expo, encrypted SQLCipher storage, Python/Pydantic extraction contracts, FHIR R4 representations, and privacy-preserving retrieval. On-device inference and secure recovery and synchronization are being evaluated as part of the design."
     ],
     "skills": [
+      "Python",
       "PyTorch",
       "Vision-Language Models",
+      "Model Distillation",
+      "R",
       "Vertex AI",
-      "GCP",
-      "Comparative Learning",
-      "Model Evaluation"
-    ]
+      "Ray",
+      "React Native",
+      "SQLCipher",
+      "LangGraph"
+    ],
+    "affiliation": "UW–Madison School of Medicine and Public Health · Affiliated Research"
   },
   {
     "role": "AI/ML Engineer",
     "org": "Qualcomm",
     "category": "Agents & RAG",
     "employmentType": "",
-    "location": "Wisconsin, USA",
-    "workMode": "",
+    "location": "Madison, Wisconsin",
+    "workMode": "Remote",
     "dates": "Jan 2026 – May 2026",
     "duration": "5 mos",
     "summary": [
-      "Engineering logs contain a lot of information about why something failed, but finding the relevant details and connecting them can take hours. I built a full-stack AI troubleshooting application that helps engineers investigate incidents, search historical records, and review evidence-backed diagnoses.",
-      "The application used React, TypeScript, Node.js, and Flask, with LangGraph coordinating the AI workflows. Gemini handled initial triage, Amazon Bedrock supported diagnostic reasoning, and OpenAI API-based evaluation helped assess response quality. I also fine-tuned a domain-specific incident classifier, improving accuracy from 68% to 84%, and built an OpenSearch retrieval pipeline that reached 91% Recall@5 across 500K+ records.",
-      "I deployed the services using Docker on AWS EC2, with S3 storage and CloudWatch monitoring. I worked directly with troubleshooting engineers to investigate incorrect diagnoses and improve the application based on their feedback. In benchmark workflows, manual investigation time dropped by 30%."
+      "Engineering teams had years of incident history, technical documents, and troubleshooting conversations—but connecting the useful pieces still took time. I worked directly with engineers to build an eight-agent troubleshooting application that brought retrieval, analytical tools, and model-backed diagnosis into one workflow.",
+      "Using Python, LangGraph, and Amazon Bedrock, I built parallel routing and tool-calling workflows over 500K+ historical incidents. OpenSearch hybrid retrieval combined BM25 with embeddings and reached 91% Recall@5. Domain-specific fine-tuning with PyTorch, Transformers, and LoRA/PEFT improved incident classification accuracy from 68% to 84%.",
+      "The React interface supported voice and text through Whisper speech recognition and ElevenLabs streaming speech synthesis. BigQuery and Python tools helped investigate patterns across 25+ variables; benchmarked investigation time dropped by 30%. Engineer feedback and held-out examples helped us understand failures and refine the application.",
+      "I served models with vLLM and FastAPI, using Docker on AWS EC2, GitHub Actions CI/CD, S3, and CloudWatch. Evaluation across approximately 2,500 workflows recorded 97% task success, using GPT-4 task scoring and engineer-reviewed examples."
     ],
     "skills": [
-      "React",
-      "TypeScript",
-      "Flask",
+      "Python",
       "LangGraph",
       "Amazon Bedrock",
-      "Gemini",
       "OpenSearch",
-      "RAG",
-      "AWS",
-      "LLM Evaluation"
+      "BM25",
+      "LoRA/PEFT",
+      "Whisper ASR",
+      "ElevenLabs TTS",
+      "BigQuery",
+      "vLLM",
+      "FastAPI",
+      "Docker"
     ]
   },
   {
-    "role": "Machine Learning Researcher",
+    "role": "Machine Learning Engineer",
     "org": "University of Wisconsin–Madison · School of Medicine and Public Health, IDiA Lab",
     "category": "Healthcare ML",
     "employmentType": "",
@@ -79,18 +88,21 @@ export const experience: Experience[] = [
     "dates": "Oct 2024 – Oct 2025",
     "duration": "1 yr 1 mo",
     "summary": [
-      "At the IDiA Lab, led by Dr. Pallavi Tiwari, I worked on predicting patient survival outcomes using clinical data and medical images collected from six hospital systems.",
-      "I developed a DeepHit survival prediction model in PyTorch, improving C-index from 0.74 to 0.82 compared with CoxNet. I also extracted radiomic features from medical images, combined them with clinical variables, and evaluated survival predictions using Kaplan–Meier curves and log-rank tests.",
-      "A large part of the work involved making datasets from different hospitals usable together. I built data-processing pipelines, standardized imaging metadata, investigated differences in acquisition settings, and managed secure clinical data transfers using Globus and ResearchDrive."
+      "At the IDiA Lab, led by Dr. Pallavi Tiwari, I worked with clinical and imaging data from six hospital systems. Making those datasets usable together was as much a part of the work as building the survival model.",
+      "I developed terabyte-scale Python ETL workflows, reconciled clinical records, standardized age and acquisition fields, and organized DICOM metadata in MongoDB. Record-level lineage, validation, and secure transfers through Globus and ResearchDrive supported reproducible research across institutions.",
+      "On the modeling side, I combined radiomic and clinical features in a PyTorch DeepHit model, improving C-index from 0.74 to 0.82 over CoxNet. I used PyRadiomics and LASSO feature selection, then evaluated survival stratification with R, Kaplan–Meier curves, and log-rank tests to examine differences across sites."
     ],
     "skills": [
-      "PyTorch",
-      "DeepHit",
-      "Survival Analysis",
-      "PyRadiomics",
-      "DICOM",
+      "Python",
+      "SQL",
+      "R",
       "ETL",
-      "Clinical Data"
+      "MongoDB",
+      "DICOM",
+      "PyTorch",
+      "PyRadiomics",
+      "Survival Analysis",
+      "Data Validation"
     ]
   },
   {
@@ -98,32 +110,136 @@ export const experience: Experience[] = [
     "org": "Mastercard",
     "category": "Forecasting & MLOps",
     "employmentType": "",
-    "location": "India",
+    "location": "Bengaluru, Karnataka, India",
     "workMode": "",
     "dates": "Apr 2022 – Aug 2024",
     "duration": "2 yrs 5 mos",
     "summary": [
-      "Fraud detection is a balancing act: catching suspicious transactions without unnecessarily blocking legitimate payments. I worked with fraud operations teams to develop, deploy, and monitor machine learning models across more than 2 million transactions.",
-      "I built fraud-scoring models using XGBoost, worked with behavioral transaction features, and used SHAP to explain model predictions. Precision improved from 81% to 88%, recall from 72% to 79%, and F1 from 0.76 to 0.83. I also developed production data pipelines using Azure Databricks, PySpark, SQL, and Airflow, reducing processing time by 30%.",
-      "I built interactive Plotly Dash applications so fraud teams could investigate flagged transactions, understand model predictions, and review false positives. MLflow helped track model experiments and updates, while feedback from fraud analysts informed threshold adjustments that reduced false-positive alerts by 12%."
+      "I worked across the data and modeling workflows supporting fraud-risk decisions—from preparing transaction data and building reusable datasets to evaluating models and helping risk teams understand the results. The work covered more than 2 million transactions.",
+      "With Azure Databricks, PySpark, Spark SQL, and Airflow, I built incremental Bronze, Silver, and Gold Delta Lake pipelines, with schema validation and quality checks. Partition pruning and predicate pushdown helped reduce feature-processing time by 30%. Snowflake transaction facts and customer, merchant, and date dimensions supported shared analytical datasets.",
+      "I developed and compared 6+ fraud classifiers, using XGBoost and Isolation Forest, behavioral features, class weighting, and stratified validation. Precision improved from 81% to 88%, recall from 72% to 79%, and F1 from 0.76 to 0.83. MLflow tracked 20+ experiments, while Evidently supported drift monitoring and retraining workflows.",
+      "I worked with risk and ML teams on reporting requirements, cohort analysis, model errors, and threshold decisions. Power BI dashboards, SQL and R analysis, and SHAP explanations helped make the findings usable; threshold refinements supported a 12% reduction in false-positive predictions."
     ],
     "skills": [
       "Python",
       "SQL",
+      "PySpark",
+      "Databricks",
+      "Delta Lake",
+      "Airflow",
+      "Snowflake",
+      "Power BI",
       "XGBoost",
       "SHAP",
-      "Azure Databricks",
-      "PySpark",
-      "Plotly Dash",
       "MLflow",
-      "MLOps"
+      "Evidently"
     ]
+  }
+];
+
+export const currentFocus = [
+  {
+    "id": "health-avatar",
+    "tag": "Personal Health Avatar · In development",
+    "title": "Your health story shouldn’t live in a dozen places.",
+    "paragraphs": [
+      "A lab result in one portal. A scan somewhere else. Instructions from an appointment that made sense in the room, until a question comes up later. It’s a lot of context for one person to keep piecing together.",
+      "I’m building a Personal Health Avatar to bring those pieces into one patient-controlled record: documents, audio, and a timeline that keeps the context connected. The goal is to help people revisit information, see what it refers to, and prepare better questions for their care team.",
+      "Privacy is part of the starting point: encrypted local storage and a separation between personal records and public medical evidence. I’m developing the app and evaluating its extraction and retrieval workflows."
+    ],
+    "link": "/experience#morgridge",
+    "linkLabel": "More about the work"
+  },
+  {
+    "id": "skin-cell-research",
+    "tag": "Early cancer biomarkers · Research",
+    "title": "Could skin cells offer an earlier clue?",
+    "paragraphs": [
+      "What if information about cancer could be found in skin cells, before the disease is caught elsewhere? That’s the question behind my work with quantitative phase imaging and clinical researchers.",
+      "I train vision-language models to compare skin-tissue images and look for meaningful biological differences. Just as important is checking what the model picked up: a signal in the cells, or a difference in how the images were acquired?",
+      "The comparative approach has improved performance in our research evaluation. The broader question—whether this can become a reliable biomarker for early cancer detection—is still being investigated."
+    ],
+    "link": "/experience#morgridge",
+    "linkLabel": "Inside the research"
   }
 ];
 
 export const categories = ["All", "Agents & RAG", "LLM Evaluation", "Healthcare ML", "Forecasting & MLOps", "Inference & Infra"];
 
 export const projects: Project[] = [
+  {
+    "slug": "clickonce",
+    "title": "ClickOnce: Computer-Use Agent Evaluation",
+    "category": "LLM Evaluation",
+    "blurb": "A local browser environment for studying how agents act when an interface leaves the outcome uncertain—especially when clicking again could create a duplicate.",
+    "description": [
+      "Built browser tasks, screenshot observations, replay tooling, a Gymnasium adapter, and independent artifact graders that check saved outcomes rather than trusting UI success messages. The broader suite covers booking, arithmetic puzzles, hyperlink navigation, source-to-draft writing, and vendor comparison.",
+      "The historical CPU experiments train small tabular Q-learning policies to study reward design and memory. A separate frozen Qwen screenshot agent chooses browser actions; the vision-language model’s weights are not trained.",
+      "The suite contains 30 authored cases across five task families. The model-driven batch remains incomplete: one finished attempt failed and the next was interrupted under memory pressure. The project documents the evaluation audit, failures, and resource limits rather than substituting simulator scores for an uncompleted browser benchmark."
+    ],
+    "metrics": [
+      "Five browser task families · 30 authored cases · Independent outcome grading"
+    ],
+    "stack": [
+      "Python",
+      "Gymnasium",
+      "Q-Learning",
+      "Browser Automation",
+      "Qwen3-VL",
+      "Ollama",
+      "Evaluation Design"
+    ],
+    "repoUrl": "https://github.com/pallavisharma6802/ClickOnce"
+  },
+  {
+    "slug": "virtual-cell",
+    "title": "VirtualCell: Predicting Gene Perturbation Responses",
+    "category": "Healthcare ML",
+    "blurb": "Studies how gene representations and measured responses from other cell lines can predict changes in gene expression after CRISPRi perturbation.",
+    "description": [
+      "Uses approximately 10 GB of single-cell RNA-seq data, protein embeddings, co-expression features, and interaction-network representations. The evaluation holds out 309 target genes from K562 response training.",
+      "The project separates two questions: predicting responses from gene features alone, and transferring responses when a target-specific RPE1 measurement is available. The harmonized follow-up reports mean test Pearson correlations of 0.3608 and 0.3832 respectively; those scores use different inputs and are not interchangeable.",
+      "The experiment history includes leakage corrections, normalization fixes, validation-selected comparisons, and checkpoint verification. Historical reuse of the test partition limits the conclusions; the repository does not support a controlled percentage-improvement claim against the published GEARS result."
+    ],
+    "metrics": [
+      "Gene-feature prediction: 0.3608 Pearson · RPE1-input transfer: 0.3832"
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "ESM2",
+      "Gene2Vec",
+      "GenePT",
+      "STRING",
+      "Single-Cell RNA-seq",
+      "Bootstrap Evaluation"
+    ],
+    "repoUrl": "https://github.com/pallavisharma6802/Virtual-cell"
+  },
+  {
+    "slug": "agent-minimization",
+    "title": "Agent Right-Sizing: Which Agents Need to Exist?",
+    "category": "Agents & RAG",
+    "blurb": "A research prototype for identifying agents that can be simplified while respecting the boundaries that justify a multi-agent system.",
+    "description": [
+      "Represents an agent workflow as a graph with tool access, permissions, data scope, ownership, and parallel-execution metadata. Structural analysis distinguishes necessary boundaries from task decomposition that can be tested for redundancy.",
+      "The prototype supports removal, identity substitution, heuristic replacement, model downgrade, and merge ablations, with guards against crossing declared structural boundaries. A Pareto scan considers quality and cost for eligible changes.",
+      "The current demonstration is mock-backed. Extracting structural metadata from real frameworks and validating recommendations on real systems remains future work. Earlier accuracy-only collapse experiments are archived and are not treated as evidence of agent redundancy."
+    ],
+    "metrics": [
+      "Structural boundary checks before cost–quality ablation"
+    ],
+    "stack": [
+      "Python",
+      "Multi-Agent Systems",
+      "DAGs",
+      "Ablation Studies",
+      "Pareto Analysis",
+      "Tracing",
+      "Evaluation"
+    ],
+    "repoUrl": "https://github.com/pallavisharma6802/Agent-Minimization"
+  },
   {
     "slug": "multi-cloud-agent",
     "title": "Agentic Multi-Cloud Ticket Resolution",
@@ -179,15 +295,30 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "procedural-intelligence",
-    title: "Procedural Intelligence: OR Case Reconstruction",
-    category: "Healthcare ML",
-    blurb:
-      "Reconstructs a procedural state timeline from an OR transcript or recording, then generates a handoff note, operative-note draft, and family update as three projections of one shared case state, so the three documents can't disagree with each other. Phase vocabulary and handoff format live in a swappable site profile, so the same pipeline runs an OR case, a cath-lab case, or a primary-care consult.",
-    metrics: ["9-node LangGraph pipeline with a critic pass for fabricated facts", "4/4 synthetic cases pass evaluation"],
-    stack: ["LangGraph", "Groq Whisper", "FastAPI", "MCP"],
-    repoUrl: "https://github.com/pallavisharma6802/Procedural-Intelligence-prototype",
-    featured: true,
+    "slug": "procedural-intelligence",
+    "title": "Procedural Intelligence: From Audio to Evidence-Linked Documents",
+    "category": "Healthcare ML",
+    "blurb": "Reconstructs an event timeline from audio or transcripts, then generates handoffs, operative-note drafts, and patient-facing updates from one shared case state.",
+    "description": [
+      "An append-only event log and deterministic reducer keep the reconstructed state traceable to source transcript lines. The FastAPI interface links the timeline, case state, and generated documents so the evidence can be followed across all three.",
+      "LangGraph coordinates transcription, role attribution, clinical-context retrieval over MCP, extraction, document generation, and a bounded critic/revision pass. Configurable site profiles adapt the pipeline to operating-room, cath-lab, and primary-care workflows.",
+      "Across four synthetic audio cases, evaluation recovered 33 of 34 ground-truth event types and all 14 state fields. All 12 drafts passed the critic without unresolved fabrication flags. These are prototype checks on synthetic cases, not clinical validation; the repository also includes acted consultation examples."
+    ],
+    "metrics": [
+      "33/34 event types and 14/14 state fields across four synthetic audio cases"
+    ],
+    "stack": [
+      "Python",
+      "LangGraph",
+      "Whisper",
+      "Vertex AI",
+      "FastAPI",
+      "MCP",
+      "Event Sourcing",
+      "Provenance"
+    ],
+    "repoUrl": "https://github.com/pallavisharma6802/Procedural-Intelligence-prototype",
+    "featured": true
   },
   {
     slug: "llm-sentinel",
@@ -294,46 +425,135 @@ export const projects: Project[] = [
 export const skills: SkillGroup[] = [
   {
     "label": "Data & Analytics",
-    "description": "Prepare, validate, and understand the data behind a model.",
+    "description": "Prepare reliable datasets, model data platforms, and turn analysis into reporting and decisions.",
     "items": [
       {
-        "name": "Python"
+        "name": "Python",
+        "subgroup": "Programming & processing"
       },
       {
-        "name": "SQL"
+        "name": "SQL",
+        "subgroup": "Programming & processing"
       },
       {
-        "name": "R"
+        "name": "R",
+        "subgroup": "Programming & processing"
       },
       {
-        "name": "pandas"
+        "name": "pandas",
+        "subgroup": "Programming & processing"
       },
       {
-        "name": "NumPy"
+        "name": "NumPy",
+        "subgroup": "Programming & processing"
       },
       {
-        "name": "PostgreSQL"
+        "name": "PostgreSQL",
+        "subgroup": "Data platforms & pipelines"
       },
       {
-        "name": "PySpark"
+        "name": "PySpark",
+        "subgroup": "Data platforms & pipelines"
       },
       {
-        "name": "Airflow"
+        "name": "Airflow",
+        "subgroup": "Data platforms & pipelines"
       },
       {
-        "name": "Kafka"
+        "name": "Kafka",
+        "subgroup": "Data platforms & pipelines"
       },
       {
-        "name": "ETL Pipelines"
+        "name": "ETL Pipelines",
+        "subgroup": "Data platforms & pipelines"
       },
       {
-        "name": "Data Validation"
+        "name": "Data Validation",
+        "subgroup": "Data platforms & pipelines"
       },
       {
-        "name": "Power BI"
+        "name": "Power BI",
+        "subgroup": "Analytics & reporting"
       },
       {
-        "name": "Data Visualization"
+        "name": "Data Visualization",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "Snowflake",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Databricks",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Delta Lake",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Spark SQL",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Parquet",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "ETL/ELT",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Medallion Architecture",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Dimensional Modeling",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Data Lineage",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "MongoDB",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Excel",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "DAX",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "Power Query",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "Tableau",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "Looker",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "LookML",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "dbt",
+        "subgroup": "Data platforms & pipelines"
+      },
+      {
+        "name": "Cohort Analysis",
+        "subgroup": "Analytics & reporting"
+      },
+      {
+        "name": "KPI Development",
+        "subgroup": "Analytics & reporting"
       }
     ]
   },
@@ -376,6 +596,21 @@ export const skills: SkillGroup[] = [
       },
       {
         "name": "Survival Analysis"
+      },
+      {
+        "name": "Isolation Forest"
+      },
+      {
+        "name": "SHAP"
+      },
+      {
+        "name": "Confidence Intervals"
+      },
+      {
+        "name": "Error Analysis"
+      },
+      {
+        "name": "Experimental Design"
       }
     ]
   },
@@ -412,6 +647,15 @@ export const skills: SkillGroup[] = [
       },
       {
         "name": "QLoRA"
+      },
+      {
+        "name": "Multimodal Learning"
+      },
+      {
+        "name": "Whisper ASR"
+      },
+      {
+        "name": "ElevenLabs TTS"
       }
     ]
   },
@@ -460,6 +704,18 @@ export const skills: SkillGroup[] = [
       },
       {
         "name": "Prompt Engineering"
+      },
+      {
+        "name": "BM25"
+      },
+      {
+        "name": "Hybrid Retrieval"
+      },
+      {
+        "name": "pgvector"
+      },
+      {
+        "name": "Human Feedback"
       }
     ]
   },
@@ -493,6 +749,24 @@ export const skills: SkillGroup[] = [
       },
       {
         "name": "LangSmith"
+      },
+      {
+        "name": "SGLang"
+      },
+      {
+        "name": "llama.cpp"
+      },
+      {
+        "name": "Core ML"
+      },
+      {
+        "name": "Evidently"
+      },
+      {
+        "name": "Drift Monitoring"
+      },
+      {
+        "name": "Experiment Tracking"
       }
     ]
   },
@@ -532,6 +806,33 @@ export const skills: SkillGroup[] = [
       },
       {
         "name": "Model Monitoring"
+      },
+      {
+        "name": "React Native"
+      },
+      {
+        "name": "Expo"
+      },
+      {
+        "name": "SQLCipher"
+      },
+      {
+        "name": "SQLite"
+      },
+      {
+        "name": "Pydantic"
+      },
+      {
+        "name": "SQLAlchemy"
+      },
+      {
+        "name": "pytest"
+      },
+      {
+        "name": "Integration Testing"
+      },
+      {
+        "name": "Encrypted Local Storage"
       }
     ]
   },

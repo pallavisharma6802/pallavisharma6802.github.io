@@ -35,13 +35,14 @@ export default function ExperienceSection() {
             )}
           </div>
 
-          <article className="reveal rounded-2xl border border-line bg-raised min-w-0 p-4 sm:p-7 mb-10" style={{ animationDelay: `${Math.min(i * 0.05, 0.25)}s` }}>
+          <article id={i === 0 ? "morgridge" : undefined} className="reveal rounded-2xl border border-line bg-raised min-w-0 p-4 sm:p-7 mb-10" style={{ animationDelay: `${Math.min(i * 0.05, 0.25)}s` }}>
             {i === 0 && <div className="font-hand text-secondary text-lg mb-1">you are here</div>}
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 className="font-display text-lg sm:text-xl text-ink">{e.role}</h3>
               {e.employmentType && <span className="font-mono text-xs text-ink-faint">{e.employmentType}</span>}
             </div>
             <div className="text-sm text-ink-soft mt-0.5">{e.org}</div>
+            {e.affiliation && <p className="mt-1 text-xs text-ink-soft">{e.affiliation}</p>}
             <div className="font-mono text-xs text-ink-faint uppercase tracking-wide mt-1">
               {[e.dates, e.duration, e.location, e.workMode].filter(Boolean).join(" · ")}
             </div>
