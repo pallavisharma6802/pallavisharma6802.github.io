@@ -58,7 +58,7 @@ export const experience: Experience[] = [
     "dates": "Jan 2026 – May 2026",
     "duration": "5 mos",
     "summary": [
-      "Engineering teams had years of incident history, technical documents, and troubleshooting conversations—but connecting the useful pieces still took time. I worked directly with engineers to build an eight-agent troubleshooting application that brought retrieval, analytical tools, and model-backed diagnosis into one workflow.",
+      "Engineering teams had years of incident history, technical documents, and troubleshooting conversations, but connecting the useful pieces still took time. I worked directly with engineers to build an eight-agent troubleshooting application that brought retrieval, analytical tools, and model-backed diagnosis into one workflow.",
       "Using Python, LangGraph, and Amazon Bedrock, I built parallel routing and tool-calling workflows over 500K+ historical incidents. OpenSearch hybrid retrieval combined BM25 with embeddings and reached 91% Recall@5. Domain-specific fine-tuning with PyTorch, Transformers, and LoRA/PEFT improved incident classification accuracy from 68% to 84%.",
       "The React interface supported voice and text through Whisper speech recognition and ElevenLabs streaming speech synthesis. BigQuery and Python tools helped investigate patterns across 25+ variables; benchmarked investigation time dropped by 30%. Engineer feedback and held-out examples helped us understand failures and refine the application.",
       "I served models with vLLM and FastAPI, using Docker on AWS EC2, GitHub Actions CI/CD, S3, and CloudWatch. Evaluation across approximately 2,500 workflows recorded 97% task success, using GPT-4 task scoring and engineer-reviewed examples."
@@ -115,7 +115,7 @@ export const experience: Experience[] = [
     "dates": "Apr 2022 – Aug 2024",
     "duration": "2 yrs 5 mos",
     "summary": [
-      "I worked across the data and modeling workflows supporting fraud-risk decisions—from preparing transaction data and building reusable datasets to evaluating models and helping risk teams understand the results. The work covered more than 2 million transactions.",
+      "I worked across the data and modeling workflows supporting fraud-risk decisions, from preparing transaction data and building reusable datasets to evaluating models and helping risk teams understand the results. The work covered more than 2 million transactions.",
       "With Azure Databricks, PySpark, Spark SQL, and Airflow, I built incremental Bronze, Silver, and Gold Delta Lake pipelines, with schema validation and quality checks. Partition pruning and predicate pushdown helped reduce feature-processing time by 30%. Snowflake transaction facts and customer, merchant, and date dimensions supported shared analytical datasets.",
       "I developed and compared 6+ fraud classifiers, using XGBoost and Isolation Forest, behavioral features, class weighting, and stratified validation. Precision improved from 81% to 88%, recall from 72% to 79%, and F1 from 0.76 to 0.83. MLflow tracked 20+ experiments, while Evidently supported drift monitoring and retraining workflows.",
       "I worked with risk and ML teams on reporting requirements, cohort analysis, model errors, and threshold decisions. Power BI dashboards, SQL and R analysis, and SHAP explanations helped make the findings usable; threshold refinements supported a 12% reduction in false-positive predictions."
@@ -157,7 +157,7 @@ export const currentFocus = [
     "paragraphs": [
       "What if information about cancer could be found in skin cells, before the disease is caught elsewhere? That’s the question behind my work with quantitative phase imaging and clinical researchers.",
       "I train vision-language models to compare skin-tissue images and look for meaningful biological differences. Just as important is checking what the model picked up: a signal in the cells, or a difference in how the images were acquired?",
-      "The comparative approach has improved performance in our research evaluation. The broader question—whether this can become a reliable biomarker for early cancer detection—is still being investigated."
+      "The comparative approach has improved performance in our research evaluation. Whether this can become a reliable biomarker for early cancer detection is still being investigated."
     ],
     "link": "/experience#morgridge",
     "linkLabel": "Inside the research"
@@ -171,7 +171,7 @@ export const projects: Project[] = [
     "slug": "clickonce",
     "title": "ClickOnce: Computer-Use Agent Evaluation",
     "category": "LLM Evaluation",
-    "blurb": "A local browser environment for studying how agents act when an interface leaves the outcome uncertain—especially when clicking again could create a duplicate.",
+    "blurb": "A local browser environment for studying how agents act when an interface leaves the outcome uncertain, especially when clicking again could create a duplicate.",
     "description": [
       "Built browser tasks, screenshot observations, replay tooling, a Gymnasium adapter, and independent artifact graders that check saved outcomes rather than trusting UI success messages. The broader suite covers booking, arithmetic puzzles, hyperlink navigation, source-to-draft writing, and vendor comparison.",
       "The historical CPU experiments train small tabular Q-learning policies to study reward design and memory. A separate frozen Qwen screenshot agent chooses browser actions; the vision-language model’s weights are not trained.",
