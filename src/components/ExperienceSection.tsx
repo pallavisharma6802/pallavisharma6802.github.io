@@ -47,13 +47,11 @@ export default function ExperienceSection() {
               {[e.dates, e.duration, e.location, e.workMode].filter(Boolean).join(" · ")}
             </div>
 
-            <div className="mt-4 space-y-3">
-              {e.summary.map((p) => (
-                <p key={p} className="text-sm leading-relaxed text-ink-soft">
-                  {p}
-                </p>
+            <ul className="mt-4 space-y-2.5 list-disc pl-4 marker:text-[var(--accent)]">
+              {e.summary.map((point) => (
+                <li key={point} className="text-sm leading-relaxed text-ink-soft pl-1">{point}</li>
               ))}
-            </div>
+            </ul>
 
             {e.skills.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-1.5">

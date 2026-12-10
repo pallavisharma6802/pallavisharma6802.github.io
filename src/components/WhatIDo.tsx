@@ -35,16 +35,16 @@ export default function WhatIDo() {
   return (
     <section className="py-16 sm:py-20 border-t border-line">
       <div className="mx-auto max-w-5xl px-6 sm:px-10">
-        <h2 className="font-calligraphic text-3xl sm:text-4xl text-ink mb-10">What I Do</h2>
+        <h2 className="font-calligraphic text-3xl sm:text-4xl text-ink mb-6">What I Do</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {whatIDo.map((item, i) => (
             <div
               key={item.title}
-              className="reveal rounded-2xl p-6 flex gap-4 items-start"
+              className="reveal rounded-2xl p-4 sm:p-5 flex gap-3 items-start"
               style={{ background: i % 2 === 0 ? "var(--bg-raised)" : "var(--blush)", animationDelay: `${i * 0.05}s` }}
             >
-              <svg viewBox="0 0 24 24" className="h-9 w-9 shrink-0" fill="none" stroke="var(--accent)" strokeWidth="1.6">
+              <svg viewBox="0 0 24 24" className="h-7 w-7 shrink-0" fill="none" stroke="var(--accent)" strokeWidth="1.6">
                 {icons[item.icon]}
               </svg>
               <div>

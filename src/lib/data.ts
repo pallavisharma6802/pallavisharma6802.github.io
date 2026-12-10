@@ -29,24 +29,17 @@ export const experience: Experience[] = [
     "dates": "Sep 2026 – Present",
     "duration": "",
     "summary": [
-      "At Morgridge, I work with clinical researchers on two connected questions: can skin-cell imaging reveal early signals of cancer, and how can people make better sense of their own health information? My work spans the data, models, and applications behind both.",
-      "For the imaging research, I fine-tune vision-language models on 100K+ QPI samples across 8+ tissue and cell categories. A three-image comparative framework improved AUROC from 0.85 to 0.91, sensitivity from 82% to 89%, and specificity from 84% to 90%. Tissue-stratified sampling and cell-free controls help distinguish biological differences from acquisition artifacts; the controls reduced artifact-driven false positives by 20%.",
-      "I build preprocessing and training workflows with Python, PyTorch, Vertex AI, Cloud Storage, Ray, and Kubernetes, and use R for statistical evaluation. Model distillation reduced size by 44.5% and inference latency by 37% while preserving accuracy.",
-      "The Personal Health Avatar began with a conversation with my professor about patients owning their medical history. I’m developing a local-first app that brings records from different hospitals and countries onto the patient’s phone, including information that may never appear in a shared health portal.",
-      "The work includes organizing uploaded reports and imaging files, extracting structured information, and building timestamped longitudinal records so measurements can be followed across visits. The technical foundation includes React Native, Expo, encrypted SQLCipher storage, Python/Pydantic extraction contracts, and FHIR R4 representations.",
-      "I’m developing patient-selected sharing through QR codes or links, alongside a separate PubMed-backed educational layer. The app does not provide diagnoses or medical recommendations. Extraction, retrieval, secure sharing, and recovery workflows are being developed and evaluated as part of the design."
+      "Collaborate with clinicians on early cancer biomarker research using 100K+ skin-tissue imaging samples.",
+      "Redesigned image comparisons to separate biological patterns from imaging artifacts, improving research AUROC from 0.85 to 0.91.",
+      "Build reproducible data-processing, training, and evaluation workflows, with attention to data quality and model reliability.",
+      "Develop a patient-owned Health Avatar for organizing medical history, tracking changes, and selectively sharing records. No diagnoses or medical recommendations."
     ],
     "skills": [
-      "Python",
       "PyTorch",
-      "Vision-Language Models",
-      "Model Distillation",
-      "R",
-      "Vertex AI",
-      "Ray",
+      "Model Evaluation",
+      "Data Pipelines",
       "React Native",
-      "SQLCipher",
-      "LangGraph"
+      "SQLCipher"
     ],
     "affiliation": "UW–Madison School of Medicine and Public Health · Affiliated Research"
   },
@@ -60,24 +53,17 @@ export const experience: Experience[] = [
     "dates": "Jan 2026 – May 2026",
     "duration": "5 mos",
     "summary": [
-      "Engineering teams had years of incident history, technical documents, and troubleshooting conversations, but connecting the useful pieces still took time. I worked directly with engineers to build an eight-agent troubleshooting application that brought retrieval, analytical tools, and model-backed diagnosis into one workflow.",
-      "Using Python, LangGraph, and Amazon Bedrock, I built parallel routing and tool-calling workflows over 500K+ historical incidents. OpenSearch hybrid retrieval combined BM25 with embeddings and reached 91% Recall@5. Domain-specific fine-tuning with PyTorch, Transformers, and LoRA/PEFT improved incident classification accuracy from 68% to 84%.",
-      "The React interface supported voice and text through Whisper speech recognition and ElevenLabs streaming speech synthesis. BigQuery and Python tools helped investigate patterns across 25+ variables; benchmarked investigation time dropped by 30%. Engineer feedback and held-out examples helped us understand failures and refine the application.",
-      "I served models with vLLM and FastAPI, using Docker on AWS EC2, GitHub Actions CI/CD, S3, and CloudWatch. Evaluation across approximately 2,500 workflows recorded 97% task success, using GPT-4 task scoring and engineer-reviewed examples."
+      "Worked directly with engineers to build AI-assisted troubleshooting across 500K+ historical incidents.",
+      "Connected retrieval, models, and analytical tools, improving incident classification accuracy from 68% to 84%.",
+      "Integrated voice and text workflows and used engineer feedback to investigate failures and refine the application.",
+      "Deployed and monitored backend services; benchmarked investigation time fell by 30%."
     ],
     "skills": [
-      "Python",
       "LangGraph",
-      "Amazon Bedrock",
+      "AWS",
       "OpenSearch",
-      "BM25",
-      "LoRA/PEFT",
-      "Whisper ASR",
-      "ElevenLabs TTS",
-      "BigQuery",
-      "vLLM",
       "FastAPI",
-      "Docker"
+      "LLM Evaluation"
     ]
   },
   {
@@ -90,19 +76,14 @@ export const experience: Experience[] = [
     "dates": "Oct 2024 – Oct 2025",
     "duration": "1 yr 1 mo",
     "summary": [
-      "At the IDiA Lab, led by Dr. Pallavi Tiwari, I worked with clinical and imaging data from six hospital systems. Making those datasets usable together was as much a part of the work as building the survival model.",
-      "I developed terabyte-scale Python ETL workflows, reconciled clinical records, standardized age and acquisition fields, and organized DICOM metadata in MongoDB. Record-level lineage, validation, and secure transfers through Globus and ResearchDrive supported reproducible research across institutions.",
-      "On the modeling side, I combined radiomic and clinical features in a PyTorch DeepHit model, improving C-index from 0.74 to 0.82 over CoxNet. I used PyRadiomics and LASSO feature selection, then evaluated survival stratification with R, Kaplan–Meier curves, and log-rank tests to examine differences across sites."
+      "Integrated clinical and imaging data from six hospital systems into reproducible research datasets.",
+      "Developed survival models that improved patient-risk ranking, increasing concordance index from 0.74 to 0.82.",
+      "Worked with researchers to investigate cross-site differences, validate data, and interpret model results."
     ],
     "skills": [
       "Python",
-      "SQL",
-      "R",
       "ETL",
-      "MongoDB",
-      "DICOM",
       "PyTorch",
-      "PyRadiomics",
       "Survival Analysis",
       "Data Validation"
     ]
@@ -117,24 +98,17 @@ export const experience: Experience[] = [
     "dates": "Apr 2022 – Aug 2024",
     "duration": "2 yrs 5 mos",
     "summary": [
-      "I worked across the data and modeling workflows supporting fraud-risk decisions, from preparing transaction data and building reusable datasets to evaluating models and helping risk teams understand the results. The work covered more than 2 million transactions.",
-      "With Azure Databricks, PySpark, Spark SQL, and Airflow, I built incremental Bronze, Silver, and Gold Delta Lake pipelines, with schema validation and quality checks. Partition pruning and predicate pushdown helped reduce feature-processing time by 30%. Snowflake transaction facts and customer, merchant, and date dimensions supported shared analytical datasets.",
-      "I developed and compared 6+ fraud classifiers, using XGBoost and Isolation Forest, behavioral features, class weighting, and stratified validation. Precision improved from 81% to 88%, recall from 72% to 79%, and F1 from 0.76 to 0.83. MLflow tracked 20+ experiments, while Evidently supported drift monitoring and retraining workflows.",
-      "I worked with risk and ML teams on reporting requirements, cohort analysis, model errors, and threshold decisions. Power BI dashboards, SQL and R analysis, and SHAP explanations helped make the findings usable; threshold refinements supported a 12% reduction in false-positive predictions."
+      "Partnered with risk and engineering teams on transaction data, fraud modeling, and analytical reporting.",
+      "Built Databricks and Delta Lake pipelines and Snowflake reporting datasets, reducing processing time by 30%.",
+      "Evaluated models and investigated errors across 2M+ transactions, improving precision from 81% to 88%.",
+      "Used dashboards and stakeholder feedback to refine thresholds, supporting a 12% reduction in false positives."
     ],
     "skills": [
-      "Python",
-      "SQL",
-      "PySpark",
       "Databricks",
       "Delta Lake",
-      "Airflow",
       "Snowflake",
-      "Power BI",
       "XGBoost",
-      "SHAP",
-      "MLflow",
-      "Evidently"
+      "Power BI"
     ]
   }
 ];
@@ -145,9 +119,7 @@ export const currentFocus = [
     "tag": "Personal Health Avatar · In development",
     "title": "Your health history should travel with you.",
     "paragraphs": [
-      "It started with a conversation with my professor: a patient’s health records are their asset. But a prescription from India, a scan from another hospital, and a visit outside the usual health system may never appear in the same portal. When a new clinician asks for the full history, the patient is left trying to remember and piece it together.",
-      "I’m building the Personal Health Avatar around a different starting point: the patient keeps that history on their own phone. The app is being developed to organize uploaded reports, scans, and other medical files, extract structured information, and connect it in a timestamped record. That makes it possible to follow measurements such as hemoglobin across visits, rather than seeing each result in isolation.",
-      "Patients should also decide what travels beyond their phone. I’m developing selective sharing by QR code or link, so someone can share the records they choose with a clinician. A separate educational layer brings in relevant PubMed research, with a clear boundary: the app does not provide diagnoses or medical recommendations."
+      "A conversation with my professor sparked a simple idea: patients should own their health history. I’m building an app to organize scattered records on their phone, track changes over time, and share selected records by QR code or link, with PubMed-backed education and no diagnoses or medical recommendations."
     ],
     "link": "/experience#morgridge",
     "linkLabel": "More about the work"
@@ -157,9 +129,7 @@ export const currentFocus = [
     "tag": "Early cancer biomarkers · Research",
     "title": "Could skin cells offer an earlier clue?",
     "paragraphs": [
-      "What if information about cancer could be found in skin cells, before the disease is caught elsewhere? That’s the question behind my work with quantitative phase imaging and clinical researchers.",
-      "I train vision-language models to compare skin-tissue images and look for meaningful biological differences. Just as important is checking what the model picked up: a signal in the cells, or a difference in how the images were acquired?",
-      "The comparative approach has improved performance in our research evaluation. Whether this can become a reliable biomarker for early cancer detection is still being investigated."
+      "Could skin cells reveal early signals of cancer elsewhere in the body? I’m working with clinical researchers to investigate that question, training models to compare tissue images and checking that they learn biological differences rather than imaging artifacts. It’s an ongoing research question."
     ],
     "link": "/experience#morgridge",
     "linkLabel": "Inside the research"
@@ -908,32 +878,32 @@ export const skills: SkillGroup[] = [
 
 export const whatIDo = [
   {
-    title: "Start with the data",
-    detail: "I look at every problem through the data: how it was collected, what it represents, and what it leaves out. Data quality, sampling, and useful features matter as much as model architecture.",
-    icon: "data",
+    "title": "Start with the data",
+    "detail": "Understand its quality, gaps, and context before choosing a model.",
+    "icon": "data"
   },
   {
-    title: "Fit the system to the problem",
-    detail: "Choose the model, data, and pipeline together, based on who will use the system and what they need from it. Weigh quality, latency, memory, and cost against the end result.",
-    icon: "stack",
+    "title": "Fit the system to the problem",
+    "detail": "Balance quality, latency, and cost around what users actually need.",
+    "icon": "stack"
   },
   {
-    title: "Can a model learn without forgetting?",
-    detail: "Explore how models adapt to new tasks, languages, and data while retaining what they already know. Test both what improves and what gets lost along the way.",
-    icon: "agents",
+    "title": "Learn without forgetting",
+    "detail": "Adapt models to new tasks while testing what they retain.",
+    "icon": "agents"
   },
   {
-    title: "Does the result hold up?",
-    detail: "Check beyond a headline metric: compare baselines, investigate errors, and test across sites, populations, and changing conditions. Ask whether the improvement matters in the setting where the system will be used.",
-    icon: "forecast",
-  },
+    "title": "Does the result hold up?",
+    "detail": "Compare baselines, investigate errors, and test beyond the headline metric.",
+    "icon": "forecast"
+  }
 ];
 
 export const facts = [
-  "I used to answer IT support tickets. Eventually, I built an agent around the part that kept repeating: finding the right article and figuring out whether it actually answered the question.",
-  "I’ve spent time making a model smaller just to see how much capability I could keep. One of those experiments became a sentiment model that runs on a regular CPU.",
-  "I’m drawn to results that need explaining. In one experiment, giving agents a majority vote made them easier to manipulate. Understanding why was more interesting than the score itself.",
-  "My projects often cross into each other: a question about evaluation becomes a training experiment, and a training experiment becomes a question about deployment."
+  "I used to answer IT support tickets. Then I built an agent for the repetitive part.",
+  "Hyderabad roots. Bengaluru for undergrad. Wisconsin for my master’s. Now in Dearborn.",
+  "I like working directly with the people using what I build.",
+  "I’m as interested in a strange result as a good one."
 ];
 
 export const methodologies = ["Agile / Scrum", "CI/CD", "Code Review", "Cross-Functional Collaboration", "Technical Documentation"];
