@@ -14,7 +14,7 @@ export const profile = {
 export const bio = {
   greeting: "Hi, I'm Pallavi.",
   body:
-    "I'm an ML engineer with 4+ years building AI products end to end: agents, LLM pipelines, full-stack apps, and ML systems across financial services, enterprise applications, and healthcare research. I build beyond the model: the data pipelines, APIs, and applications that make it useful. I thrive in cross-functional, collaborative teams, and I lean toward customer-facing roles where I can work directly with the people using what I build. I pick up a new domain fast, and I'm focused on ML and AI work broadly.",
+    "I'm an ML engineer with 4+ years building AI products, data pipelines, and applications across financial services, enterprise technology, and healthcare research. I like working directly with the people using what I build: understanding where they get stuck, what information they’re missing, and what would actually help. That’s what draws me to customer-facing work and collaborative teams. I pick up new domains quickly and stay involved from the data through to the application.",
 };
 
 
@@ -119,20 +119,16 @@ export const currentFocus = [
     "tag": "Personal Health Avatar · In development",
     "title": "Your health history should travel with you.",
     "paragraphs": [
-      "A conversation with my professor sparked a simple idea: patients should own their health history. I’m building an app to organize scattered records on their phone, track changes over time, and share selected records by QR code or link, with PubMed-backed education and no diagnoses or medical recommendations."
-    ],
-    "link": "/experience#morgridge",
-    "linkLabel": "More about the work"
+      "Medical records are scattered across hospitals, portals, and countries, leaving patients to piece together their own history. I’m building an app that puts those records on the patient’s phone, organized over time and shared on their terms. It supports tracking measurements, selected sharing by QR code or link, and PubMed-backed education, without diagnoses or medical recommendations."
+    ]
   },
   {
     "id": "skin-cell-research",
     "tag": "Early cancer biomarkers · Research",
     "title": "Could skin cells offer an earlier clue?",
     "paragraphs": [
-      "Could skin cells reveal early signals of cancer elsewhere in the body? I’m working with clinical researchers to investigate that question, training models to compare tissue images and checking that they learn biological differences rather than imaging artifacts. It’s an ongoing research question."
-    ],
-    "link": "/experience#morgridge",
-    "linkLabel": "Inside the research"
+      "I’m investigating whether changes in skin cells could help identify cancer earlier. With clinical researchers, I train models to compare tissue images and test whether they capture biological signals rather than imaging artifacts. The aim is to find a reliable early-warning biomarker; its clinical usefulness is still under investigation."
+    ]
   }
 ];
 
@@ -900,10 +896,7 @@ export const whatIDo = [
 ];
 
 export const facts = [
-  "I used to answer IT support tickets. Then I built an agent for the repetitive part.",
-  "Hyderabad roots. Bengaluru for undergrad. Wisconsin for my master’s. Now in Dearborn.",
-  "I like working directly with the people using what I build.",
-  "I’m as interested in a strange result as a good one."
+  "I used to answer the same IT questions again and again. So I built an agent to find the right knowledge base article, check whether it answered the question, and hand off when it couldn’t."
 ];
 
 export const methodologies = ["Agile / Scrum", "CI/CD", "Code Review", "Cross-Functional Collaboration", "Technical Documentation"];

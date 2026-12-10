@@ -2,99 +2,79 @@
 
 import { useState } from "react";
 import { categories, projects } from "@/lib/data";
-import { Project } from "@/lib/types";
-import CategoryIcon, { categoryGradients } from "./CategoryIcon";
+import type { Project } from "@/lib/types";
 
-function ProjectTile({ project }: { project: Project }) {
-  const [open, setOpen] = useState(false);
+const categoryColors: Record<string, string> = {
+  "Agents & RAG": "var(--accent)",
+  "LLM Evaluation": "#99758b",
+  "Healthcare ML": "#72947c",
+  "Forecasting & MLOps": "var(--secondary)",
+  "Inference & Infra": "#7e8ca1",
+};
 
+function ProjectEntry({ project, number }: { project: Project; number: number }) {
   return (
-    <div className="reveal rounded-2xl border border-line overflow-hidden bg-raised flex flex-col">
-      <button onClick={() => setOpen((o) => !o)} className="relative w-full text-left cursor-pointer group p-5" style={{ background: categoryGradients[project.category] }}>
-        <div className="flex items-start justify-between">
-          <span className="font-mono text-[10px] uppercase tracking-wide text-white/80 bg-black/20 rounded-full px-2.5 py-1">
+    <details id={project.slug} className="group/project border-b border-line">
+      <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer py-6 sm:py-8 grid grid-cols-[1.5rem_minmax(0,1fr)_1.5rem] sm:grid-cols-[3rem_minmax(0,1fr)_2rem] gap-3 sm:gap-5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
+        <span className="font-mono text-xs text-ink-faint pt-1.5" aria-hidden="true">{String(number).padStart(2, "0")}</span>
+        <span className="min-w-0">
+          <span className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wide text-ink-soft">
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: categoryColors[project.category] }} aria-hidden="true" />
             {project.category}
           </span>
-          <CategoryIcon category={project.category} className="h-8 w-8 opacity-90" />
-        </div>
-        <h3 className="mt-6 font-display text-lg sm:text-xl text-white leading-snug pr-6">{project.title}</h3>
-        <p className="mt-2 text-xs text-white/75 leading-relaxed max-w-[90%]">{project.metrics[0] ?? project.blurb}</p>
-        <span className="absolute bottom-4 right-4 text-white/80 text-sm font-mono transition-transform group-hover:translate-y-[-2px]">
-          {open ? "−" : "+"}
+          <span className="block mt-2 font-display text-xl sm:text-3xl text-ink leading-tight transition-colors group-hover/project:text-accent">{project.title}</span>
+          <span className="block mt-3 text-sm text-ink-soft leading-relaxed max-w-2xl line-clamp-2 group-open/project:line-clamp-none">{project.blurb}</span>
         </span>
-      </button>
+        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-ink text-xl leading-none transition-transform group-open/project:rotate-45" aria-hidden="true">+</span>
+      </summary>
 
-      {open && (
-        <div className="p-5 sm:p-6">
-          {project.story && (
-            <p className="text-sm text-ink-soft leading-relaxed border-l-2 pl-3 mb-3" style={{ borderColor: "var(--accent)" }}>
-              {project.story}
-            </p>
-          )}
-          <p className="text-sm text-ink-soft leading-relaxed">{project.description ? <strong className="font-medium text-ink">{project.blurb}</strong> : project.blurb}</p>
-          {project.description && <div className="mt-3 space-y-3">{project.description.map((paragraph) => <p key={paragraph} className="text-sm text-ink-soft leading-relaxed">{paragraph}</p>)}</div>}
-
-          {project.metrics.length > 0 && (
-            <div className="mt-3 flex flex-col gap-1">
-              {project.metrics.map((m) => (
-                <span key={m} className="font-mono text-[11px] text-ink">
-                  {m}
-                </span>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.stack.map((s) => (
-              <span key={s} className="font-mono text-[10px] uppercase tracking-wide px-2 py-1 rounded-md bg-[var(--bg)] border border-line text-ink-faint">
-                {s}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-line flex items-center gap-5 font-mono text-xs uppercase tracking-wide">
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="text-ink-soft hover:text-ink transition-colors">
-              Source &rarr;
-            </a>
-            {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noreferrer" style={{ color: "var(--accent)" }} className="hover:opacity-80 transition-opacity">
-                Live &rarr;
-              </a>
+      <div className="ml-9 sm:ml-20 pb-7 sm:pb-9">
+        <div className="grid md:grid-cols-[1.4fr_1fr] gap-6 sm:gap-8">
+          <div className="min-w-0">
+            {(project.story || project.description) && (
+              <div className="space-y-3 text-sm text-ink-soft leading-relaxed">
+                {project.story && <p>{project.story}</p>}
+                {project.description?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
             )}
+            <div className={`flex flex-wrap gap-x-6 gap-y-3 ${project.story || project.description ? "mt-5" : ""}`}>
+              <a href={project.repoUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wide text-ink underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">GitHub <span className="ml-2" aria-hidden="true">↗</span></a>
+              {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wide text-ink underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">Live demo <span className="ml-2" aria-hidden="true">↗</span></a>}
+            </div>
           </div>
+          <aside className="border-l-2 pl-4 sm:pl-5 min-w-0" style={{ borderColor: categoryColors[project.category] }} aria-label={`Project details: ${project.title}`}>
+            {project.metrics.length > 0 && (
+              <div>
+                <h3 className="font-mono text-[10px] uppercase tracking-wide text-ink-soft">Results &amp; context</h3>
+                <ul className="mt-3 space-y-3">
+                  {project.metrics.map((metric) => <li key={metric} className="text-sm text-ink leading-relaxed">{metric}</li>)}
+                </ul>
+              </div>
+            )}
+            <h3 className={`font-mono text-[10px] uppercase tracking-wide text-ink-soft ${project.metrics.length ? "mt-5" : ""}`}>Built with</h3>
+            <p className="mt-2 text-xs text-ink-soft leading-loose">{project.stack.join(" · ")}</p>
+          </aside>
         </div>
-      )}
-    </div>
+      </div>
+    </details>
   );
 }
 
 export default function WorkGrid() {
   const [active, setActive] = useState("All");
-  const filtered = active === "All" ? projects : projects.filter((p) => p.category === active);
+  const ordered = [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+  const filtered = active === "All" ? ordered : ordered.filter((project) => project.category === active);
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 mb-10">
-        {categories.map((c) => (
-          <button
-            key={c}
-            onClick={() => setActive(c)}
-            className="font-mono text-xs uppercase tracking-wide px-3.5 py-1.5 rounded-full border transition-colors cursor-pointer"
-            style={
-              active === c
-                ? { background: "var(--accent)", borderColor: "var(--accent)", color: "white" }
-                : { borderColor: "var(--line)", color: "var(--ink-soft)" }
-            }
-          >
-            {c}
-          </button>
+      <nav aria-label="Filter projects" className="flex flex-wrap gap-x-5 gap-y-1 border-b border-line pb-5 mb-2">
+        {categories.map((category) => (
+          <button key={category} type="button" aria-pressed={active === category} onClick={() => setActive(category)} className="min-h-11 py-2 border-b-2 font-mono text-[11px] uppercase tracking-wide text-left cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current" style={{ color: active === category ? "var(--ink)" : "var(--ink-soft)", borderColor: active === category ? "var(--accent)" : "transparent" }}>{category}</button>
         ))}
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
-        {filtered.map((p) => (
-          <ProjectTile key={p.slug} project={p} />
-        ))}
+      </nav>
+      <p role="status" className="sr-only">Showing {active === "All" ? "all projects" : active}</p>
+      <div>
+        {filtered.map((project) => <ProjectEntry key={project.slug} project={project} number={ordered.findIndex((entry) => entry.slug === project.slug) + 1} />)}
       </div>
     </div>
   );

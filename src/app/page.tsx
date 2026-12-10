@@ -29,7 +29,6 @@ export default function Home() {
                 <div className="mt-4 space-y-3 flex-1">
                   {focus.paragraphs.map((paragraph) => <p key={paragraph} className="text-sm text-ink-soft leading-relaxed">{paragraph}</p>)}
                 </div>
-                <Link href={focus.link} className="mt-6 text-xs font-mono uppercase tracking-wide text-ink underline underline-offset-4">{focus.linkLabel} &rarr;</Link>
               </article>
             ))}
           </div>

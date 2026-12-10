@@ -7,9 +7,8 @@ export default function AboutFacts() {
       <Sparkle className="hidden sm:block absolute top-10 right-16 w-5" />
       <div className="mx-auto max-w-5xl px-6 sm:px-10">
         <h2 className="font-calligraphic text-3xl sm:text-4xl text-ink mb-2">A bit more about me</h2>
-        <p className="font-hand text-xl text-secondary mb-10">a few small things</p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+        <div className="mt-6 max-w-2xl space-y-4">
           {facts.map((f, i) => (
             <div
               key={f}
@@ -20,6 +19,7 @@ export default function AboutFacts() {
             </div>
           ))}
         </div>
+        <a href="https://github.com/pallavisharma6802/DoIT-Help-Desk-Agent" target="_blank" rel="noreferrer" className="inline-block mt-5 text-xs font-mono text-ink underline underline-offset-4">See the DoIT agent &rarr;</a>
       </div>
     </section>
   );
